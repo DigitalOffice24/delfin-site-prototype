@@ -1,0 +1,149 @@
+/* ==========================================================================
+   Дельфин. Токены дизайн-системы.
+   Единственное место, где живут цвета, шрифты, шкала размеров, отступы
+   и скругления. site.css ссылается только на эти переменные.
+   ========================================================================== */
+
+/* Шрифты: переменные woff2 с кириллицей, лежат рядом в assets/fonts.
+   latin-ext нужен ради знака рубля U+20BD. */
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/lora-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/lora-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/lora-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../fonts/manrope-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../fonts/manrope-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../fonts/manrope-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* ---- Цвета: море --------------------------------------------------- */
+  --c-bg:        #F9FDFC; /* почти белый с морским оттенком, основной фон */
+  --c-mist:      #E7F3F3; /* бледно-морской, чередующиеся секции */
+  --c-mint:      #E2F2EC; /* бледно-мятный, чередующиеся секции */
+  --c-card:      #FFFFFF; /* карточки и плавающая форма */
+  --c-ink:       #0E3943; /* тёмно-бирюзовый: заголовки и текст */
+  --c-ink-2:     #476669; /* вторичный текст (контраст на --c-bg около 5,6:1) */
+  --c-sea:       #14707D; /* акцент: кнопки, ссылки, активные поля */
+  --c-sea-dark:  #0E5560; /* наведение на кнопку */
+  --c-sea-soft:  #CFE6E6; /* бледный акцент: рамки, чипы, пустые состояния */
+  --c-line:      #D3E4E3; /* границы и разделители */
+  --c-sand:      #F3ECDF; /* песок: только малые детали, не фон секций */
+  --c-sun:       #D46300; /* оранжевый логотипа: одна-две точечные детали */
+  --c-on-photo:  #FFFFFF;
+  --c-scrim:     rgba(8, 38, 46, .58);
+
+  /* ---- Шрифты --------------------------------------------------------- */
+  --f-head: "Lora", "Georgia", "Times New Roman", serif;
+  --f-body: "Manrope", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+  /* ---- Шкала размеров (мобильные значения; на широких экранах растут) -- */
+  --fs-h1:   2.375rem;  /* 38 */
+  --fs-h2:   1.875rem;  /* 30 */
+  --fs-h3:   1.375rem;  /* 22 */
+  --fs-lead: 1.125rem;  /* 18 */
+  --fs-body: 1.0625rem; /* 17 */
+  --fs-small: .875rem;  /* 14 */
+  --fs-label: .75rem;   /* 12 */
+  --lh-h1: 1.08;
+  --lh-h2: 1.18;
+  --lh-h3: 1.25;
+  --lh-text: 1.6;
+
+  /* ---- Отступы (шаг 8) ----------------------------------------------- */
+  --s-1: .5rem;   /* 8 */
+  --s-2: 1rem;    /* 16 */
+  --s-3: 1.5rem;  /* 24 */
+  --s-4: 2rem;    /* 32 */
+  --s-6: 3rem;    /* 48 */
+  --s-8: 4rem;    /* 64 */
+  --s-12: 6rem;   /* 96 */
+  --s-15: 7.5rem; /* 120 */
+  --section-y: 4.5rem;  /* 72 между секциями на мобильном */
+  --gutter: 1rem;       /* поля страницы */
+  --container: 77.5rem; /* 1240 */
+
+  /* ---- Скругления ----------------------------------------------------- */
+  --r-btn: 12px;
+  --r-field: 12px;
+  --r-card: 20px;
+  --r-photo: 24px;
+  --r-hero: 24px;
+  --r-pill: 999px;
+
+  /* ---- Тень (только у плавающих элементов) ---------------------------- */
+  --shadow-float: 0 12px 40px rgba(14, 57, 67, .14);
+
+  /* ---- Движение ------------------------------------------------------- */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --t-fast: 200ms;
+  --t-med: 300ms;
+  --t-reveal: 500ms;
+
+  /* ---- Шапка ---------------------------------------------------------- */
+  --header-h: 4rem;     /* 64 на мобильном */
+}
+
+@media (min-width: 48em) {
+  :root {
+    --fs-h3: 1.5rem;
+    --gutter: 2rem;
+    --section-y: 6rem;
+    --header-h: 5.5rem;
+  }
+}
+
+@media (min-width: 64em) {
+  :root {
+    --fs-h1: 4rem;       /* 64 */
+    --fs-h2: 2.75rem;    /* 44 */
+    --fs-h3: 1.75rem;    /* 28 */
+    --fs-lead: 1.375rem; /* 22 */
+    --fs-body: 1.125rem; /* 18 */
+    --fs-small: .9375rem;/* 15 */
+    --section-y: 7.5rem; /* 120 */
+  }
+}
+
+@media (min-width: 90em) {
+  :root { --gutter: 2.5rem; }
+}
