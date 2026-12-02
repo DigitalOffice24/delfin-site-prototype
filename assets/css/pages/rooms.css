@@ -108,7 +108,7 @@
 }
 
 /* ---------- Просмотр фото во весь экран ---------- */
-.lb { position: fixed; inset: 0; z-index: 300; display: grid; grid-template-rows: auto 1fr auto; background: rgba(8, 38, 46, .94); color: #fff; }
+.lb { position: fixed; inset: 0; z-index: 300; display: grid; grid-template-rows: auto 1fr auto; background: rgba(8, 38, 46, .97); color: #fff; }
 .lb[hidden] { display: none; }
 .lb__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); padding: var(--s-2); }
 .lb__count { font-weight: 700; font-size: var(--fs-small); }
@@ -132,3 +132,18 @@
 }
 .rm-book .booking__input { font-size: .9375rem; }
 .rm-book .booking__input::placeholder { font-size: .9375rem; }
+
+/* Просмотр фото на телефоне: фото на всю ширину, кнопки листания под ним, а не поверх. */
+@media (max-width: 63.99em) {
+  .lb { grid-template-rows: auto minmax(0, 1fr) auto auto; }
+  .lb__stage { padding-inline: .5rem; place-items: center; }
+  .lb__img { width: 100%; height: auto; max-height: 100%; border-radius: 8px; }
+  .lb__nav { position: static; transform: none; }
+  .lb__foot { display: flex; align-items: center; justify-content: center; gap: var(--s-3); padding: .5rem var(--s-2) var(--s-2); }
+}
+.lb__foot { display: none; }
+@media (max-width: 63.99em) {
+  .lb__nav--wide { display: none; }
+  .lb__foot { display: flex; }
+}
+.rl-row:nth-child(2) .rl-row__media img { object-position: 85% center; }

@@ -120,7 +120,7 @@
 <!-- ======================== ПЕРВЫЙ ЭКРАН ======================== -->
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__frame">
-    <img class="hero__img" src="assets/img/hero-poster.jpg" width="1920" height="1080" fetchpriority="high"
+    <img decoding="async" class="hero__img" src="assets/img/hero-poster.jpg" width="1920" height="1080" fetchpriority="high"
          alt="Песчаный пляж с деревянными навесами и Каспийское море, на берегу и в воде отдыхающие">
     <!-- Видео подключает site.js: без загрузки при «уменьшении движения» и экономии трафика, тогда остаётся постер. -->
     <video class="hero__img hero__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
@@ -201,7 +201,7 @@
     <div class="rooms" data-rooms>
       <article class="room-card" data-reveal>
         <a class="room-card__media" href="rooms/standart-4h-mestnyj/" tabindex="-1" aria-hidden="true">
-          <img src="assets/img/room-standart-4.jpg" width="800" height="600" loading="lazy" alt="Номер «Стандарт 4х местный»: кровати с бельём, окно со шторами, плиточный пол">
+          <img decoding="async" src="assets/img/room-standart-4.jpg" width="800" height="600" loading="lazy" alt="Номер «Стандарт 4х местный»: кровати с бельём, окно со шторами, плиточный пол">
         </a>
         <div class="room-card__body">
           <h3 class="room-card__title"><a href="rooms/standart-4h-mestnyj/">Стандарт 4х местный</a></h3>
@@ -220,7 +220,7 @@
 
       <article class="room-card" data-reveal>
         <a class="room-card__media" href="rooms/standart-3h-mestnyj/" tabindex="-1" aria-hidden="true">
-          <img src="assets/img/room-standart-3.jpg" width="800" height="600" loading="lazy" alt="Номер «Стандарт 3х местный»: прихожая с аркой, дальше комната с кроватями и шторами">
+          <img decoding="async" src="assets/img/room-standart-3.jpg" width="800" height="600" loading="lazy" alt="Номер «Стандарт 3х местный»: прихожая с аркой, дальше комната с кроватями и шторами">
         </a>
         <div class="room-card__body">
           <h3 class="room-card__title"><a href="rooms/standart-3h-mestnyj/">Стандарт 3х местный</a></h3>
@@ -239,7 +239,7 @@
 
       <article class="room-card" data-reveal>
         <a class="room-card__media" href="rooms/polulyuks-2h-komnatnyj/" tabindex="-1" aria-hidden="true">
-          <img src="assets/img/room-2komnatnyj.jpg" width="800" height="600" loading="lazy" alt="Номер «Стандарт 2х комнатный»: просторная гостиная с диванами, столом и люстрой">
+          <img decoding="async" src="assets/img/room-2komnatnyj.jpg" width="800" height="600" loading="lazy" alt="Номер «Стандарт 2х комнатный»: просторная гостиная с диванами, столом и люстрой">
         </a>
         <div class="room-card__body">
           <h3 class="room-card__title"><a href="rooms/polulyuks-2h-komnatnyj/">Стандарт 2х комнатный</a></h3>
@@ -257,18 +257,18 @@
       </article>
 
       <article class="room-card room-card--wide" data-reveal>
-        <a class="room-card__media" href="nomernoj-fond/" tabindex="-1" aria-hidden="true">
-          <img src="assets/img/room-standart-2.jpg" width="800" height="600" loading="lazy" alt="Номер «Стандарт 2х местный»: двуспальная кровать, шкаф, телевизор на стене и холодильник">
+        <a class="room-card__media" href="rooms/standart/" tabindex="-1" aria-hidden="true">
+          <img decoding="async" src="assets/img/room-standart-2.jpg" width="800" height="600" loading="lazy" alt="Номер «Стандарт 2х местный»: двуспальная кровать, шкаф, телевизор на стене и холодильник">
         </a>
         <div class="room-card__body">
-          <h3 class="room-card__title"><a href="nomernoj-fond/">Стандарт 2х местный</a></h3>
+          <h3 class="room-card__title"><a href="rooms/standart/">Стандарт 2х местный</a></h3>
           <ul class="room-card__facts">
             <li><svg class="icon" aria-hidden="true"><use href="#i-area"/></svg>31 м²</li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>2 гостя</li>
           </ul>
           <p class="room-card__price">7 000 ₽</p>
           <div class="room-card__actions">
-            <a class="link-arrow" href="nomernoj-fond/">Подробнее<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="link-arrow" href="rooms/standart/">Подробнее<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <a class="btn btn--primary btn--sm" href="booking/">Забронировать</a>
           </div>
         </div>
@@ -276,7 +276,7 @@
 
       <article class="room-card room-card--wide" data-reveal>
         <a class="room-card__media" href="rooms/kottedzh/" tabindex="-1" aria-hidden="true">
-          <img src="assets/img/room-cottage.jpg" width="800" height="600" loading="lazy" alt="Коттедж: три кровати, диван и стол у окна с зелёными шторами">
+          <img decoding="async" src="assets/img/room-cottage.jpg" width="800" height="600" loading="lazy" alt="Коттедж: три кровати, диван и стол у окна с зелёными шторами">
         </a>
         <div class="room-card__body">
           <h3 class="room-card__title"><a href="rooms/kottedzh/">Коттедж</a></h3>
@@ -305,9 +305,9 @@
   <div class="container">
     <div class="split" data-reveal>
       <div class="split__media">
-        <img class="split__photo" src="assets/img/food-canteen-hall.jpg" width="1200" height="800" loading="lazy"
+        <img decoding="async" class="split__photo" src="assets/img/food-canteen-hall.jpg" width="1200" height="800" loading="lazy"
              alt="Светлый зал столовой с белыми стульями и столами, подвесными лампами и окнами на море">
-        <img class="split__inset" src="assets/img/food-dishes.jpg" width="640" height="640" loading="lazy"
+        <img decoding="async" class="split__inset" src="assets/img/food-dishes.jpg" width="640" height="640" loading="lazy"
              alt="На раздаче столовой суп и хинкал в металлических лотках">
       </div>
       <div class="split__text">
@@ -338,7 +338,7 @@
   <div class="container">
     <div class="split split--flip" data-reveal>
       <div class="split__media">
-        <img class="split__photo split__photo--wide" src="assets/img/beach-volleyball.jpg" width="1400" height="875" loading="lazy"
+        <img decoding="async" class="split__photo split__photo--wide" src="assets/img/beach-volleyball.jpg" width="1400" height="875" loading="lazy"
              alt="Песчаный пляж у корпуса базы: компания играет в пляжный волейбол, у берега лежит жёлтый банан">
       </div>
       <div class="split__text">
@@ -361,9 +361,9 @@
   <div class="container">
     <div class="split" data-reveal>
       <div class="split__media">
-        <img class="split__photo" src="assets/img/pool-aerial.jpg" width="1600" height="900" loading="lazy"
+        <img decoding="async" class="split__photo" src="assets/img/pool-aerial.jpg" width="1600" height="900" loading="lazy"
              alt="Открытый бассейн сверху: голубая вода, по бортам лежаки и белые навесы">
-        <img class="split__inset" src="assets/img/pool-side.jpg" width="800" height="450" loading="lazy"
+        <img decoding="async" class="split__inset" src="assets/img/pool-side.jpg" width="1600" height="900" loading="lazy"
              alt="Бассейн сбоку: голубая вода, вдоль бортика лежаки и белые навесы">
       </div>
       <div class="split__text">
@@ -391,28 +391,28 @@
 
     <ul class="tiles">
       <li class="tile" data-reveal>
-        <img class="tile__img" src="assets/img/kids-playground.jpg" width="800" height="600" loading="lazy" alt="Детская площадка с цветными горками и лабиринтом среди деревьев">
+        <img decoding="async" class="tile__img" src="assets/img/kids-playground.jpg" width="800" height="600" loading="lazy" alt="Детская площадка с цветными горками и лабиринтом среди деревьев">
         <div class="tile__body">
           <h3 class="tile__title">Детская площадка</h3>
           <p class="tile__text">Качели, горки, карусели и песочница.</p>
         </div>
       </li>
       <li class="tile" data-reveal>
-        <img class="tile__img" src="assets/img/kids-carousel.jpg" width="800" height="600" loading="lazy" alt="Карусель с лебедями на фоне коттеджей базы">
+        <img decoding="async" class="tile__img" src="assets/img/kids-carousel.jpg" width="800" height="600" loading="lazy" alt="Карусель с лебедями на фоне коттеджей базы">
         <div class="tile__body">
           <h3 class="tile__title">Аттракционы</h3>
           <p class="tile__text">Карусели и горки для семейного отдыха.</p>
         </div>
       </li>
       <li class="tile" data-reveal>
-        <img class="tile__img" src="assets/img/kids-animators.jpg" width="615" height="461" loading="lazy" alt="Аниматоры в синих футболках проводят игру с детьми на пляже">
+        <img decoding="async" class="tile__img" src="assets/img/kids-animators.jpg" width="615" height="461" loading="lazy" alt="Аниматоры в синих футболках проводят игру с детьми на пляже">
         <div class="tile__body">
           <h3 class="tile__title">Аниматоры</h3>
           <p class="tile__text">2 раза в неделю: игры, мастер-классы и квесты.</p>
         </div>
       </li>
       <li class="tile" data-reveal>
-        <img class="tile__img" src="assets/img/fun-dance.jpg" width="800" height="600" loading="lazy" alt="Танцевальная площадка у моря, вид сверху: люди танцуют в кругу">
+        <img decoding="async" class="tile__img" src="assets/img/fun-dance.jpg" width="800" height="600" loading="lazy" alt="Танцевальная площадка у моря, вид сверху: люди танцуют в кругу">
         <div class="tile__body">
           <h3 class="tile__title">Танцевальная площадка</h3>
           <p class="tile__text">Концерты дагестанских певцов и живая музыка.</p>
@@ -422,7 +422,7 @@
 
     <div class="split split--evening" data-reveal>
       <div class="split__media">
-        <img class="split__photo split__photo--wide" src="assets/img/evening-square.jpg" width="1200" height="675" loading="lazy"
+        <img decoding="async" class="split__photo split__photo--wide" src="assets/img/evening-square.jpg" width="1200" height="675" loading="lazy"
              alt="Центральная площадка базы с флагами, где собралось много людей, справа ряд коттеджей, вдали аттракционы">
       </div>
       <div class="split__text">
@@ -446,14 +446,14 @@
     </header>
 
     <ul class="mosaic">
-      <li class="mosaic__item mosaic__item--a"><img src="assets/img/g-flags.jpg" width="1000" height="563" loading="lazy" alt="Море на закате, два флага у берега, беседка и корпус базы"><span class="mosaic__cap">Вечер у моря</span></li>
-      <li class="mosaic__item"><img src="assets/img/g-gazebo.jpg" width="1000" height="667" loading="lazy" alt="Красная беседка с флагами над пляжем, за ней море"><span class="mosaic__cap">Беседка над морем</span></li>
-      <li class="mosaic__item"><img src="assets/img/g-fountain.jpg" width="1000" height="667" loading="lazy" alt="Фонтан с двумя бирюзовыми дельфинами и скамейки в зелени"><span class="mosaic__cap">Фонтан с дельфинами</span></li>
-      <li class="mosaic__item"><img src="assets/img/g-cottages.jpg" width="1000" height="563" loading="lazy" alt="Вид сверху на ряд одноэтажных коттеджей с красными крышами"><span class="mosaic__cap">Коттеджи</span></li>
-      <li class="mosaic__item"><img src="assets/img/g-shallow.jpg" width="1000" height="563" loading="lazy" alt="Мелководье Каспия, отдыхающие в воде, на берегу навесы и корпус"><span class="mosaic__cap">Мелководье Каспия</span></li>
-      <li class="mosaic__item mosaic__item--b"><img src="assets/img/g-entrance.jpg" width="1000" height="563" loading="lazy" alt="Фасад базы с вывеской, дальше аллея и море"><span class="mosaic__cap">Главный корпус</span></li>
-      <li class="mosaic__item"><img src="assets/img/g-sculpture.jpg" width="1000" height="667" loading="lazy" alt="Белая скульптура «Я люблю Дельфин» на террасе"><span class="mosaic__cap">Я люблю Дельфин</span></li>
-      <li class="mosaic__item"><img src="assets/img/g-coffeehouse.jpg" width="1000" height="667" loading="lazy" alt="Двухэтажное здание кофейни с многогранной крышей"><span class="mosaic__cap">Кофейня</span></li>
+      <li class="mosaic__item mosaic__item--a"><img decoding="async" src="assets/img/g-flags.jpg" width="1000" height="563" loading="lazy" alt="Море на закате, два флага у берега, беседка и корпус базы"><span class="mosaic__cap">Вечер у моря</span></li>
+      <li class="mosaic__item"><img decoding="async" src="assets/img/g-gazebo.jpg" width="1000" height="667" loading="lazy" alt="Красная беседка с флагами над пляжем, за ней море"><span class="mosaic__cap">Беседка над морем</span></li>
+      <li class="mosaic__item"><img decoding="async" src="assets/img/g-fountain.jpg" width="1000" height="667" loading="lazy" alt="Фонтан с двумя бирюзовыми дельфинами и скамейки в зелени"><span class="mosaic__cap">Фонтан с дельфинами</span></li>
+      <li class="mosaic__item"><img decoding="async" src="assets/img/g-cottages.jpg" width="1000" height="563" loading="lazy" alt="Вид сверху на ряд одноэтажных коттеджей с красными крышами"><span class="mosaic__cap">Коттеджи</span></li>
+      <li class="mosaic__item"><img decoding="async" src="assets/img/g-shallow.jpg" width="1000" height="563" loading="lazy" alt="Мелководье Каспия, отдыхающие в воде, на берегу навесы и корпус"><span class="mosaic__cap">Мелководье Каспия</span></li>
+      <li class="mosaic__item mosaic__item--b"><img decoding="async" src="assets/img/g-entrance.jpg" width="1000" height="563" loading="lazy" alt="Фасад базы с вывеской, дальше аллея и море"><span class="mosaic__cap">Главный корпус</span></li>
+      <li class="mosaic__item"><img decoding="async" src="assets/img/g-sculpture.jpg" width="1000" height="667" loading="lazy" alt="Белая скульптура «Я люблю Дельфин» на террасе"><span class="mosaic__cap">Я люблю Дельфин</span></li>
+      <li class="mosaic__item"><img decoding="async" src="assets/img/g-coffeehouse.jpg" width="1000" height="667" loading="lazy" alt="Двухэтажное здание кофейни с многогранной крышей"><span class="mosaic__cap">Кофейня</span></li>
     </ul>
   </div>
 </section>
@@ -464,13 +464,13 @@
     <header class="section-head" data-reveal>
       <h2 class="section-head__title" id="reviews-title">Что говорят гости</h2>
     </header>
-    <div class="reviews" data-reveal>
-      <div class="score">
-        <p class="score__text">Оценка и число отзывов покажет виджет Яндекс Карт.</p>
-        <a class="btn btn--outline" href="https://yandex.ru/maps/org/delfin/208953537657/reviews/">Оставить отзыв</a>
+    <div class="reviews-live" data-reveal>
+      <div class="reviews-live__frame">
+        <iframe src="https://yandex.ru/maps-reviews-widget/208953537657?comments" title="Отзывы гостей на Яндекс Картах" loading="lazy"></iframe>
       </div>
-      <div class="widget-slot" role="note">
-        <p class="widget-slot__text">Здесь встанет виджет отзывов Яндекс Карт</p>
+      <div class="reviews-live__actions">
+        <a class="btn btn--primary" href="otzyvy/">Все отзывы</a>
+        <a class="btn btn--outline" href="https://yandex.ru/maps/org/delfin/208953537657/reviews/">Оставить отзыв</a>
       </div>
     </div>
   </div>
@@ -514,21 +514,7 @@
       </div>
 
       <div class="map-card">
-        <div class="map-card__art" aria-hidden="true">
-          <svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" focusable="false">
-            <rect width="640" height="420" fill="#E7F3F3"/>
-            <path d="M0 0h640v150c-70 22-120-14-190 4s-110 44-190 20S120 130 0 170z" fill="#BFDFE2"/>
-            <path d="M0 170c120-40 150 20 260 24s120-26 190-24 120 26 190-20" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
-            <path d="M0 330h640M0 250h640M140 190v230M330 200v220M500 175v245" stroke="#D3E4E3" stroke-width="2" fill="none"/>
-            <path d="M-10 305c150-30 330-50 660-40" stroke="#FFFFFF" stroke-width="12" fill="none"/>
-            <path d="M320 232s-26-24-26-44a26 26 0 0 1 52 0c0 20-26 44-26 44z" fill="#14707D"/>
-            <circle cx="320" cy="188" r="9" fill="#FFFFFF"/>
-          </svg>
-        </div>
-        <div class="map-card__caption">
-          <p class="map-card__text">Здесь встанет карта Яндекса</p>
-          <p class="map-card__coords">43.114970, 47.469486</p>
-        </div>
+        <iframe class="map-card__frame" src="https://yandex.ru/map-widget/v1/?um=constructor%3A9df44fe439f933a96ea17b62caf40ea7ae4f6917be163ad10cc766b03a7fbc4a&amp;source=constructor" title="Карта Яндекса: Семейная база отдыха «Дельфин», Махачкала" loading="lazy"></iframe>
       </div>
     </div>
   </div>

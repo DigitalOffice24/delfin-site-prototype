@@ -21,18 +21,20 @@
     box.innerHTML =
       '<div class="lb__bar"><span class="lb__count" aria-live="polite"></span>' +
       '<button class="lb__btn lb__close" type="button" aria-label="Закрыть">' + ICON.close + "</button></div>" +
-      '<div class="lb__stage"><button class="lb__btn lb__nav lb__nav--prev" type="button" aria-label="Предыдущее фото">' + ICON.prev + "</button>" +
+      '<div class="lb__stage"><button class="lb__btn lb__nav lb__nav--prev lb__nav--wide" type="button" aria-label="Предыдущее фото">' + ICON.prev + "</button>" +
       '<img class="lb__img" alt="">' +
-      '<button class="lb__btn lb__nav lb__nav--next" type="button" aria-label="Следующее фото">' + ICON.next + "</button></div>" +
-      '<p class="lb__cap"></p>';
+      '<button class="lb__btn lb__nav lb__nav--next lb__nav--wide" type="button" aria-label="Следующее фото">' + ICON.next + "</button></div>" +
+      '<p class="lb__cap"></p>' +
+      '<div class="lb__foot"><button class="lb__btn lb__nav lb__nav--prev lb__nav--foot" type="button" aria-label="Предыдущее фото">' + ICON.prev + "</button>" +
+      '<button class="lb__btn lb__nav lb__nav--next lb__nav--foot" type="button" aria-label="Следующее фото">' + ICON.next + "</button></div>";
     document.body.appendChild(box);
     img = box.querySelector(".lb__img");
     cap = box.querySelector(".lb__cap");
     count = box.querySelector(".lb__count");
     closeBtn = box.querySelector(".lb__close");
     closeBtn.addEventListener("click", close);
-    box.querySelector(".lb__nav--prev").addEventListener("click", function () { go(-1); });
-    box.querySelector(".lb__nav--next").addEventListener("click", function () { go(1); });
+    Array.prototype.forEach.call(box.querySelectorAll(".lb__nav--prev"), function (b) { b.addEventListener("click", function () { go(-1); }); });
+    Array.prototype.forEach.call(box.querySelectorAll(".lb__nav--next"), function (b) { b.addEventListener("click", function () { go(1); }); });
     box.addEventListener("click", function (e) { if (e.target === box || e.target.classList.contains("lb__stage")) close(); });
     box.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; }, { passive: true });
     box.addEventListener("touchend", function (e) {
@@ -73,7 +75,7 @@
     else if (e.key === "ArrowLeft") go(-1);
     else if (e.key === "ArrowRight") go(1);
     else if (e.key === "Tab") {
-      var f = box.querySelectorAll("button"), first = f[0], last = f[f.length - 1];
+      var f = Array.prototype.filter.call(box.querySelectorAll("button"), function (b) { return b.offsetParent !== null; }), first = f[0], last = f[f.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
