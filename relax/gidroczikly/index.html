@@ -6,7 +6,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Гидроциклы — Семейная база отдыха «Дельфин»</title>
-  <meta name="description" content="Семейная база отдыха «Дельфин» на берегу Каспийского моря в Махачкале: номера, пляж, детская площадка, столовая и шашлычная.">
+  <meta name="description" content="Прокат гидроциклов на Семейной базе отдыха «Дельфин»: катание по воде вокруг базы.">
   <meta name="theme-color" content="#F9FDFC">
   <link rel="icon" href="../../assets/img/logo.png" type="image/png">
   <link rel="stylesheet" href="../../assets/css/tokens.css">
@@ -118,14 +118,86 @@
 </div>
 
 <main id="main">
-<!-- Шаблон семейства «relax». Владелец: исполнитель этого семейства. Общие части (шапка, подвал) подключает layout.html. -->
-<section class="page-head">
+<!-- Страница услуги «Развлечения и отдых». Данные: page.* в data.json семейства. -->
+<section class="page-head relax-head" aria-labelledby="relax-title">
   <div class="container">
-    <h1 class="page-head__title">Гидроциклы</h1>
-    
+    <a class="relax-crumb" href="../../razvlecheniya-i-otdyh/"><svg class="icon relax-crumb__icon" aria-hidden="true"><use href="#i-arrow"/></svg>Развлечения и отдых</a>
+    <h1 class="page-head__title" id="relax-title">Гидроциклы</h1>
+    <p class="page-head__lead">Прокат гидроциклов: скорость, адреналин и яркие эмоции на воде.</p>
   </div>
 </section>
-<!-- Содержимое страницы: собирайте из компонентов site.css (см. _src/README.md), тексты и факты кладите в data.json этого семейства. -->
+
+<section class="section relax-body" aria-label="Гидроциклы">
+  <div class="container relax-layout">
+    <div class="relax-main">
+      
+      <div class="relax-text">
+        <p>На Семейной базе отдыха «Дельфин» можно арендовать гидроцикл и окунуться в мир скорости и адреналина на воде. Это способ разнообразить отдых и получить яркие впечатления.</p><p>Арендуйте гидроцикл, чтобы самостоятельно исследовать водные просторы вокруг базы. Гидроциклы обеспечивают комфорт и безопасность во время катания, а также возможность насладиться скоростью и свободой на воде.</p><p>Быстрота и маневренность гидроцикла помогут почувствовать настоящий адреналин и веселье, а воспоминания об отдыхе на Семейной базе отдыха «Дельфин» станут ярче.</p>
+      </div>
+
+    </div>
+
+    <aside class="relax-book" aria-labelledby="relax-book-title">
+      <h2 class="relax-book__title" id="relax-book-title">Узнать и забронировать</h2>
+      <p class="relax-book__text">Позвоните или напишите в WhatsApp: расскажем про «Гидроциклы» и подскажем по датам.</p>
+      <ul class="relax-book__phones">
+        <li><a class="relax-book__phone" href="tel:+79285032088"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>+7 (928) 503-20-88</a></li><li><a class="relax-book__phone" href="tel:+79285032133"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>+7 (928) 503-21-33</a></li>
+      </ul>
+      <div class="relax-book__actions">
+        <a class="btn btn--primary btn--block" href="https://api.whatsapp.com/send?phone=79285032088"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Написать в WhatsApp</a>
+        <a class="btn btn--outline btn--block" href="../../booking/"><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg>Забронировать номер</a>
+      </div>
+      <p class="relax-book__addr">Махачкала, Шоссе Махачкала-Сулак, 11&nbsp;километр,&nbsp;1</p>
+    </aside>
+  </div>
+</section>
+
+<section class="section section--mint relax-more" aria-labelledby="relax-more-title">
+  <div class="container">
+    <header class="section-head section-head--row" data-reveal>
+      <h2 class="section-head__title" id="relax-more-title">Что ещё есть на базе</h2>
+      <a class="link-arrow" href="../../razvlecheniya-i-otdyh/">Все развлечения и отдых<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </header>
+    <ul class="relax-cards">
+      
+      <li class="tile relax-tile" data-reveal>
+        <div class="tile__img relax-ph" aria-hidden="true"><svg class="icon"><use href="#i-car"/></svg></div>
+        <div class="tile__body">
+          <h3 class="tile__title"><a class="relax-tile__link" href="../../relax/kvadroczikl/">Квадроциклы</a></h3>
+          <p class="tile__text">Прокат квадроциклов и помощь инструкторов.</p>
+        </div>
+      </li>
+      
+      <li class="tile relax-tile" data-reveal>
+        <img class="tile__img" src="../../assets/img/relax-plyazh-sunbeds.jpg" width="800" height="600" loading="lazy" alt="Пляж: лежаки под навесами и море">
+        
+        <div class="tile__body">
+          <h3 class="tile__title"><a class="relax-tile__link" href="../../relax/plyazh/">Пляж</a></h3>
+          <p class="tile__text">Песчаный пляж, спасатели, пляжный волейбол.</p>
+        </div>
+      </li>
+      
+      <li class="tile relax-tile" data-reveal>
+        <img class="tile__img" src="../../assets/img/pool-aerial.jpg" width="800" height="600" loading="lazy" alt="Открытый бассейн сверху">
+        
+        <div class="tile__body">
+          <h3 class="tile__title"><a class="relax-tile__link" href="../../relax/bassejn/">Бассейн</a></h3>
+          <p class="tile__text">Открытый бассейн с подогревом, лежаки и навесы.</p>
+        </div>
+      </li>
+      
+      <li class="tile relax-tile" data-reveal>
+        <img class="tile__img" src="../../assets/img/relax-animators.jpg" width="800" height="600" loading="lazy" alt="Аниматоры играют с детьми на пляже">
+        
+        <div class="tile__body">
+          <h3 class="tile__title"><a class="relax-tile__link" href="../../relax/animatory/">Аниматоры</a></h3>
+          <p class="tile__text">Игры, мастер-классы, квесты и вечерние шоу.</p>
+        </div>
+      </li>
+      
+    </ul>
+  </div>
+</section>
 
 </main>
 

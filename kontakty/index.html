@@ -6,7 +6,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Контакты — Семейная база отдыха «Дельфин»</title>
-  <meta name="description" content="Семейная база отдыха «Дельфин» на берегу Каспийского моря в Махачкале: номера, пляж, детская площадка, столовая и шашлычная.">
+  <meta name="description" content="Контакты Семейной базы отдыха «Дельфин» в Махачкале: телефоны, WhatsApp, адрес, e-mail и Instagram.">
   <meta name="theme-color" content="#F9FDFC">
   <link rel="icon" href="../assets/img/logo.png" type="image/png">
   <link rel="stylesheet" href="../assets/css/tokens.css">
@@ -118,14 +118,52 @@
 </div>
 
 <main id="main">
-<!-- Шаблон семейства «other». Владелец: исполнитель этого семейства. Общие части (шапка, подвал) подключает layout.html. -->
 <section class="page-head">
   <div class="container">
     <h1 class="page-head__title">Контакты</h1>
-    
+    <p class="page-head__lead">Позвоните или напишите в WhatsApp, подскажем по датам и номерам.</p>
   </div>
 </section>
-<!-- Содержимое страницы: собирайте из компонентов site.css (см. _src/README.md), тексты и факты кладите в data.json этого семейства. -->
+
+<section class="section o-sec">
+  <div class="container">
+    <div class="contacts" data-reveal>
+      <div class="contacts__main">
+        <ul class="contact-list">
+          <li class="contact-row">
+            <svg class="icon contact-row__icon" aria-hidden="true"><use href="#i-pin"/></svg>
+            <div><p class="contact-row__label">Адрес</p><p class="contact-row__value">г. Махачкала, Шоссе Махачкала-Сулак, 11&nbsp;километр,&nbsp;1</p></div>
+          </li>
+          <li class="contact-row">
+            <svg class="icon contact-row__icon" aria-hidden="true"><use href="#i-phone"/></svg>
+            <div><p class="contact-row__label">Телефоны бронирования</p><p class="contact-row__value"><a href="tel:+79285032088">+7 (928) 503-20-88</a><br><a href="tel:+79285032133">+7 (928) 503-21-33</a></p></div>
+          </li>
+          <li class="contact-row">
+            <svg class="icon contact-row__icon" aria-hidden="true"><use href="#i-wa"/></svg>
+            <div><p class="contact-row__label">WhatsApp</p><p class="contact-row__value"><a href="https://api.whatsapp.com/send?phone=79285032088">+7 (928) 503-20-88</a></p></div>
+          </li>
+          <li class="contact-row">
+            <svg class="icon contact-row__icon" aria-hidden="true"><use href="#i-mail"/></svg>
+            <div><p class="contact-row__label">E-mail</p><p class="contact-row__value"><a href="mailto:kaspiy-delfin@yandex.ru">kaspiy-delfin@yandex.ru</a></p></div>
+          </li>
+          <li class="contact-row">
+            <svg class="icon contact-row__icon" aria-hidden="true"><use href="#i-insta"/></svg>
+            <div><p class="contact-row__label">Instagram</p><p class="contact-row__value"><a href="https://instagram.com/kaspiy_delfin">@kaspiy_delfin</a></p></div>
+          </li>
+        </ul>
+        <div class="contacts__actions">
+          <a class="btn btn--primary" href="https://yandex.ru/maps/?rtext=~43.114970,47.469486&rtt=auto"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg>Построить маршрут</a>
+          <a class="btn btn--outline" href="https://api.whatsapp.com/send?phone=79285032088"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Написать в WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="o-map">
+        <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A9df44fe439f933a96ea17b62caf40ea7ae4f6917be163ad10cc766b03a7fbc4a&amp;source=constructor" title="Карта Яндекса: Семейная база отдыха «Дельфин», Махачкала" loading="lazy"></iframe>
+        <p class="o-map__hint">Координаты: 43.114970, 47.469486</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 </main>
 
@@ -182,5 +220,6 @@
 </div>
 
 <script src="../assets/js/site.js" defer></script>
+<script src="../assets/js/pages/other.js" defer></script>
 </body>
 </html>

@@ -6,7 +6,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Отзывы — Семейная база отдыха «Дельфин»</title>
-  <meta name="description" content="Семейная база отдыха «Дельфин» на берегу Каспийского моря в Махачкале: номера, пляж, детская площадка, столовая и шашлычная.">
+  <meta name="description" content="Отзывы гостей Семейной базы отдыха «Дельфин» из Яндекс Карт.">
   <meta name="theme-color" content="#F9FDFC">
   <link rel="icon" href="../assets/img/logo.png" type="image/png">
   <link rel="stylesheet" href="../assets/css/tokens.css">
@@ -118,14 +118,24 @@
 </div>
 
 <main id="main">
-<!-- Шаблон семейства «other». Владелец: исполнитель этого семейства. Общие части (шапка, подвал) подключает layout.html. -->
 <section class="page-head">
   <div class="container">
     <h1 class="page-head__title">Отзывы</h1>
-    
+    <p class="page-head__lead">Отзывы гостей из Яндекс Карт.</p>
   </div>
 </section>
-<!-- Содержимое страницы: собирайте из компонентов site.css (см. _src/README.md), тексты и факты кладите в data.json этого семейства. -->
+
+<section class="section o-sec">
+  <div class="container">
+    <div class="o-frame o-frame--reviews" data-reveal>
+      <iframe src="https://yandex.ru/maps-reviews-widget/208953537657?comments" title="Отзывы гостей на Яндекс Картах" loading="lazy"></iframe>
+    </div>
+    <div class="o-frame-actions">
+      <a class="btn btn--outline" href="https://yandex.ru/maps/org/delfin/208953537657/reviews/">Оставить отзыв</a>
+      <p class="o-note">Оценку и число отзывов показывает сам виджет Яндекс Карт. Если он не загрузился, отзывы можно открыть на Яндекс Картах.</p>
+    </div>
+  </div>
+</section>
 
 </main>
 
@@ -182,5 +192,6 @@
 </div>
 
 <script src="../assets/js/site.js" defer></script>
+<script src="../assets/js/pages/other.js" defer></script>
 </body>
 </html>

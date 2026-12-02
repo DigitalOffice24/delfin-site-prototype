@@ -5,8 +5,8 @@
   <base href="/">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Онлайн-бронирование — Семейная база отдыха «Дельфин»</title>
-  <meta name="description" content="Семейная база отдыха «Дельфин» на берегу Каспийского моря в Махачкале: номера, пляж, детская площадка, столовая и шашлычная.">
+  <title>Бронирование — Семейная база отдыха «Дельфин»</title>
+  <meta name="description" content="Бронирование номера на Семейной базе отдыха «Дельфин»: выбор дат на сайте, бронь по телефону или в WhatsApp.">
   <meta name="theme-color" content="#F9FDFC">
   <link rel="icon" href="../assets/img/logo.png" type="image/png">
   <link rel="stylesheet" href="../assets/css/tokens.css">
@@ -118,14 +118,76 @@
 </div>
 
 <main id="main">
-<!-- Шаблон семейства «other». Владелец: исполнитель этого семейства. Общие части (шапка, подвал) подключает layout.html. -->
 <section class="page-head">
   <div class="container">
-    <h1 class="page-head__title">Онлайн-бронирование</h1>
-    
+    <h1 class="page-head__title">Бронирование</h1>
+    <p class="page-head__lead">Выберите даты и число гостей, а если удобнее, позвоните или напишите в WhatsApp.</p>
   </div>
 </section>
-<!-- Содержимое страницы: собирайте из компонентов site.css (см. _src/README.md), тексты и факты кладите в data.json этого семейства. -->
+
+<section class="section o-book">
+  <div class="container">
+    <div class="o-book__form" data-reveal>
+        <!-- Макет формы дат. В готовом сайте на её место встаёт форма поиска TravelLine (#tl-search-form). -->
+  <form class="booking" id="book" action="../booking/" method="get" aria-label="Поиск номера" data-booking>
+    <div class="booking__cell">
+      <label class="booking__label" for="b-in">Заезд</label>
+      <div class="booking__control">
+        <input class="booking__input" id="b-in" name="checkin" type="text" value="" placeholder="Выберите дату" readonly>
+        <svg class="icon booking__icon" aria-hidden="true"><use href="#i-cal"/></svg>
+      </div>
+    </div>
+    <div class="booking__cell">
+      <label class="booking__label" for="b-out">Выезд</label>
+      <div class="booking__control">
+        <input class="booking__input" id="b-out" name="checkout" type="text" value="" placeholder="Выберите дату" readonly>
+        <svg class="icon booking__icon" aria-hidden="true"><use href="#i-cal"/></svg>
+      </div>
+    </div>
+    <div class="booking__cell booking__cell--guests">
+      <span class="booking__label" id="b-guests-label">Гости</span>
+      <button class="booking__control booking__guests-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-labelledby="b-guests-label b-guests-value" data-guests-toggle>
+        <span class="booking__input booking__input--ph" id="b-guests-value" data-guests-value>Сколько гостей</span>
+        <svg class="icon booking__icon" aria-hidden="true"><use href="#i-user"/></svg>
+      </button>
+      <div class="guests-pop" role="group" aria-label="Количество гостей" data-guests-pop hidden>
+        <span class="guests-pop__title">Гостей в номере</span>
+        <div class="stepper">
+          <button class="stepper__btn" type="button" aria-label="Меньше гостей" data-guests-minus><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+          <output class="stepper__val" data-guests-num>2</output>
+          <button class="stepper__btn" type="button" aria-label="Больше гостей" data-guests-plus><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <button class="btn btn--primary booking__submit" type="submit">Найти номер</button>
+  </form>
+
+      <p class="o-note" data-book-note hidden>Это макет: даты и число гостей пока ни на что не отправляются.</p>
+    </div>
+
+    <div class="o-book__grid">
+      <div class="widget-slot o-book__slot" role="note" data-reveal>
+        <div>
+          <p class="widget-slot__text">Здесь откроется выбор номера и оплата через TravelLine.</p>
+          <p class="o-book__slot-sub">В прототипе настоящий модуль бронирования не подключён, чтобы не создать настоящую бронь.</p>
+        </div>
+      </div>
+
+      <aside class="o-book__alt" data-reveal aria-labelledby="o-alt-title">
+        <h2 class="o-book__alt-title" id="o-alt-title">Или забронируйте по телефону</h2>
+        <p class="o-book__alt-lead">Позвоните или напишите в WhatsApp, подскажем по датам и номерам.</p>
+        <ul class="o-book__alt-list">
+          
+          <li><a class="btn btn--outline btn--block" href="tel:+79285032088"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>+7 (928) 503-20-88</a></li>
+          
+          <li><a class="btn btn--outline btn--block" href="tel:+79285032133"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>+7 (928) 503-21-33</a></li>
+          
+          <li><a class="btn btn--primary btn--block" href="https://api.whatsapp.com/send?phone=79285032088"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Написать в WhatsApp</a></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
 
 </main>
 
@@ -182,5 +244,6 @@
 </div>
 
 <script src="../assets/js/site.js" defer></script>
+<script src="../assets/js/pages/other.js" defer></script>
 </body>
 </html>

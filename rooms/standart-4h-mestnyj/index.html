@@ -6,7 +6,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Стандарт 4х местный — Семейная база отдыха «Дельфин»</title>
-  <meta name="description" content="Семейная база отдыха «Дельфин» на берегу Каспийского моря в Махачкале: номера, пляж, детская площадка, столовая и шашлычная.">
+  <meta name="description" content="Стандарт 4х местный: 35 м², до 4 гостей, 8 000 ₽. Семейная база отдыха «Дельфин» в Махачкале.">
   <meta name="theme-color" content="#F9FDFC">
   <link rel="icon" href="../../assets/img/logo.png" type="image/png">
   <link rel="stylesheet" href="../../assets/css/tokens.css">
@@ -118,14 +118,174 @@
 </div>
 
 <main id="main">
-<!-- Шаблон семейства «rooms». Владелец: исполнитель этого семейства. Общие части (шапка, подвал) подключает layout.html. -->
-<section class="page-head">
+<!-- Страница номера. Данные номера лежат в самой записи страницы (data.json). -->
+<section class="page-head rm-head">
   <div class="container">
+    <nav class="rm-crumbs" aria-label="Путь"><a href="../../nomernoj-fond/">Номерной фонд</a><span aria-hidden="true">/</span><span>Стандарт 4х местный</span></nav>
     <h1 class="page-head__title">Стандарт 4х местный</h1>
-    
+    <p class="page-head__lead">35 м², до 4 гостей</p>
   </div>
 </section>
-<!-- Содержимое страницы: собирайте из компонентов site.css (см. _src/README.md), тексты и факты кладите в data.json этого семейства. -->
+
+<section class="section rm-main">
+  <div class="container rm-grid">
+
+    <div class="rm-gallery" aria-label="Фотографии номера">
+      
+      <a class="rm-ph rm-ph--main" href="../../assets/img/rooms-4-1.jpg" data-lb="1">
+        <img src="../../assets/img/rooms-4-1.jpg" width="1600" height="1066" fetchpriority="high" alt="Номер «Стандарт 4х местный»: комната с кроватями, столом и окном со шторами, плиточный пол">
+        <span class="rm-ph__all">Все фото (3)</span>
+      </a>
+      
+      <a class="rm-ph " href="../../assets/img/rooms-4-2.jpg" data-lb="2">
+        <img src="../../assets/img/rooms-4-2.jpg" width="1600" height="1066" loading="lazy" alt="Номер «Стандарт 4х местный»: две кровати, шкаф, дверь и холодильник">
+        
+      </a>
+      
+      <a class="rm-ph " href="../../assets/img/rooms-4-3.jpg" data-lb="3">
+        <img src="../../assets/img/rooms-4-3.jpg" width="1600" height="1066" loading="lazy" alt="Номер «Стандарт 4х местный»: ряд кроватей с бельём, шкаф, телевизор на стене">
+        
+      </a>
+      
+    </div>
+
+    <aside class="rm-book" aria-labelledby="rm-book-title">
+      <h2 class="rm-book__title" id="rm-book-title">Забронировать номер</h2>
+      
+      <dl class="rm-prices">
+        <div class="rm-prices__row"><dt>Август</dt><dd>8 000 ₽</dd></div><div class="rm-prices__row"><dt>Сентябрь</dt><dd>4 000 ₽</dd></div>
+      </dl>
+      
+        <!-- Макет формы дат. В готовом сайте на её место встаёт форма поиска TravelLine (#tl-search-form). -->
+  <form class="booking" id="book" action="../../booking/" method="get" aria-label="Поиск номера" data-booking>
+    <div class="booking__cell">
+      <label class="booking__label" for="b-in">Заезд</label>
+      <div class="booking__control">
+        <input class="booking__input" id="b-in" name="checkin" type="text" value="" placeholder="Выберите дату" readonly>
+        <svg class="icon booking__icon" aria-hidden="true"><use href="#i-cal"/></svg>
+      </div>
+    </div>
+    <div class="booking__cell">
+      <label class="booking__label" for="b-out">Выезд</label>
+      <div class="booking__control">
+        <input class="booking__input" id="b-out" name="checkout" type="text" value="" placeholder="Выберите дату" readonly>
+        <svg class="icon booking__icon" aria-hidden="true"><use href="#i-cal"/></svg>
+      </div>
+    </div>
+    <div class="booking__cell booking__cell--guests">
+      <span class="booking__label" id="b-guests-label">Гости</span>
+      <button class="booking__control booking__guests-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-labelledby="b-guests-label b-guests-value" data-guests-toggle>
+        <span class="booking__input booking__input--ph" id="b-guests-value" data-guests-value>Сколько гостей</span>
+        <svg class="icon booking__icon" aria-hidden="true"><use href="#i-user"/></svg>
+      </button>
+      <div class="guests-pop" role="group" aria-label="Количество гостей" data-guests-pop hidden>
+        <span class="guests-pop__title">Гостей в номере</span>
+        <div class="stepper">
+          <button class="stepper__btn" type="button" aria-label="Меньше гостей" data-guests-minus><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+          <output class="stepper__val" data-guests-num>2</output>
+          <button class="stepper__btn" type="button" aria-label="Больше гостей" data-guests-plus><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <button class="btn btn--primary booking__submit" type="submit">Найти номер</button>
+  </form>
+
+      <p class="rm-book__alt"><a class="link-arrow" href="../../booking/">Все варианты бронирования<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    </aside>
+
+    <div class="rm-details">
+      <ul class="rm-facts">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-area"/></svg><span><small>Площадь номера</small><strong>35 м²</strong></span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span><small>Количество гостей</small><strong>до 4 гостей</strong></span></li>
+      </ul>
+
+      <section class="rm-block" aria-labelledby="rm-disp">
+        <h2 class="rm-block__title" id="rm-disp">В распоряжении гостей</h2>
+        <ul class="rm-list"><li>Телевизор</li><li>Холодильник</li><li>Wi-Fi</li><li>Полотенца</li><li>Гигиенические принадлежности</li><li>Фен</li></ul>
+      </section>
+
+      
+      <section class="rm-block" aria-labelledby="rm-amen">
+        <h2 class="rm-block__title" id="rm-amen">Удобства</h2>
+        <ul class="rm-list"><li>Бесплатная открытая парковка</li><li>Кафе, бар, магазин, шашлычная</li><li>Бесплатный Wi-Fi</li><li>Открытый бассейн</li><li>Детская площадка</li></ul>
+      </section>
+      
+    </div>
+
+  </div>
+</section>
+
+<section class="section section--mist section--wave rm-others" aria-labelledby="rm-others-title">
+  <div class="container">
+    <header class="section-head section-head--row">
+      <h2 class="section-head__title" id="rm-others-title">Другие номера</h2>
+      <a class="link-arrow" href="../../nomernoj-fond/">Все номера<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </header>
+    <div class="rm-more">
+      
+      <article class="room-card">
+        <a class="room-card__media" href="../../rooms/standart-3h-mestnyj/" tabindex="-1" aria-hidden="true">
+          <img src="../../assets/img/rooms-3-1.jpg" width="1600" height="1066" loading="lazy" alt="Номер «Стандарт 3х местный»: прихожая с аркой, дальше комната с кроватями и шторами">
+        </a>
+        <div class="room-card__body">
+          <h3 class="room-card__title"><a href="../../rooms/standart-3h-mestnyj/">Стандарт 3х местный</a></h3>
+          <ul class="room-card__facts">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-area"/></svg>27 м²</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>3 гостя</li>
+          </ul>
+          <p class="room-card__price">7 500 ₽</p>
+          <div class="room-card__actions"><a class="link-arrow" href="../../rooms/standart-3h-mestnyj/">Подробнее<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </article>
+      
+      <article class="room-card">
+        <a class="room-card__media" href="../../rooms/polulyuks-2h-komnatnyj/" tabindex="-1" aria-hidden="true">
+          <img src="../../assets/img/rooms-2k-1.jpg" width="1600" height="1066" loading="lazy" alt="Номер «Стандарт 2х комнатный»: гостиная с диванами и пуфами, паркетный пол">
+        </a>
+        <div class="room-card__body">
+          <h3 class="room-card__title"><a href="../../rooms/polulyuks-2h-komnatnyj/">Стандарт 2х комнатный</a></h3>
+          <ul class="room-card__facts">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-area"/></svg>66 м²</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>6 гостей</li>
+          </ul>
+          <p class="room-card__price">12 000 ₽</p>
+          <div class="room-card__actions"><a class="link-arrow" href="../../rooms/polulyuks-2h-komnatnyj/">Подробнее<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </article>
+      
+      <article class="room-card">
+        <a class="room-card__media" href="../../rooms/standart/" tabindex="-1" aria-hidden="true">
+          <img src="../../assets/img/rooms-2-1.jpg" width="1600" height="1066" loading="lazy" alt="Номер «Стандарт 2х местный»: широкий кадр комнаты, кровать, телевизор, холодильник, стол с табуретами">
+        </a>
+        <div class="room-card__body">
+          <h3 class="room-card__title"><a href="../../rooms/standart/">Стандарт 2х местный</a></h3>
+          <ul class="room-card__facts">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-area"/></svg>31 м²</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>2 гостя</li>
+          </ul>
+          <p class="room-card__price">7 000 ₽</p>
+          <div class="room-card__actions"><a class="link-arrow" href="../../rooms/standart/">Подробнее<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </article>
+      
+      <article class="room-card">
+        <a class="room-card__media" href="../../rooms/kottedzh/" tabindex="-1" aria-hidden="true">
+          <img src="../../assets/img/rooms-cottage-1.jpg" width="1600" height="1066" loading="lazy" alt="Коттедж: три кровати в комнате, светлый кафель, телевизор">
+        </a>
+        <div class="room-card__body">
+          <h3 class="room-card__title"><a href="../../rooms/kottedzh/">Коттедж</a></h3>
+          <ul class="room-card__facts">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-area"/></svg>42 м²</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>6 гостей</li>
+          </ul>
+          <p class="room-card__price">11 000 ₽</p>
+          <div class="room-card__actions"><a class="link-arrow" href="../../rooms/kottedzh/">Подробнее<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </article>
+      
+    </div>
+  </div>
+</section>
 
 </main>
 
@@ -182,5 +342,6 @@
 </div>
 
 <script src="../../assets/js/site.js" defer></script>
+<script src="../../assets/js/pages/rooms.js" defer></script>
 </body>
 </html>

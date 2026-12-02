@@ -1,1 +1,85 @@
-/* Стили семейства «other»: подключаются только на его страницах. Общие файлы (site.css, tokens.css) не править; переменные брать из tokens.css. */
+/* Стили семейства «other»: бронирование, галерея, отзывы, контакты. Переменные из tokens.css. */
+
+.o-note { font-size: var(--fs-small); color: var(--c-ink-2); max-width: 40rem; }
+
+/* ---------- Бронирование ---------- */
+.o-book__form .booking { width: 100%; margin: 0; }
+.o-book__form .o-note { margin-top: var(--s-2); }
+.o-book__grid { display: grid; gap: var(--s-3); margin-top: var(--s-4); }
+.o-book__slot { min-height: 18rem; }
+.o-book__slot-sub { margin: var(--s-1) auto 0; max-width: 28rem; color: var(--c-ink-2); font-size: var(--fs-small); }
+.o-book__alt { display: grid; align-content: start; gap: var(--s-2); padding: var(--s-4); background: var(--c-mist); border-radius: var(--r-card); }
+.o-book__alt-title { font-size: var(--fs-h3); line-height: var(--lh-h3); }
+.o-book__alt-lead { color: var(--c-ink-2); }
+.o-book__alt-list { display: grid; gap: var(--s-1); margin-top: var(--s-1); }
+.o-book__alt-list .btn { gap: .5rem; }
+.o-book__alt-list .icon { width: 1.25rem; height: 1.25rem; }
+@media (min-width: 64em) {
+  .o-book__form .booking {
+    height: auto; min-height: 6rem; padding: var(--s-3); grid-template-columns: repeat(4, minmax(0, 1fr));
+    box-shadow: var(--shadow-float); border-color: transparent;
+  }
+  .o-book__grid { grid-template-columns: 1.6fr 1fr; gap: var(--s-4); align-items: stretch; }
+}
+
+/* ---------- Ролик ---------- */
+.o-video { padding-bottom: var(--s-4); }
+.o-video__frame { max-width: 60rem; margin: 0; overflow: hidden; border-radius: var(--r-photo); background: var(--c-ink); }
+.o-video__player { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--c-ink); }
+
+/* ---------- Галерея ---------- */
+.o-gallery { padding-top: var(--s-4); }
+.o-gallery__nav { margin-top: 0; }
+.o-gallery__block { margin-top: var(--s-6); scroll-margin-top: calc(var(--header-h) + var(--s-2)); }
+.o-gallery__title { font-size: var(--fs-h3); line-height: var(--lh-h3); margin-bottom: var(--s-3); }
+.o-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.o-grid__link {
+  position: relative; display: block; overflow: hidden; border-radius: 14px; background: var(--c-sea-soft);
+  aspect-ratio: 3 / 2; cursor: zoom-in;
+}
+.o-grid__link img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--t-med) var(--ease-out); }
+.o-grid__link:hover img { transform: scale(1.04); }
+.o-grid__link:focus-visible { outline: 3px solid var(--c-sea); outline-offset: 2px; }
+@media (min-width: 48em) {
+  .o-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); }
+  .o-grid__link { border-radius: var(--r-card); }
+}
+@media (min-width: 64em) { .o-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ---------- Просмотр во весь экран ---------- */
+.o-lb {
+  position: fixed; inset: 0; z-index: 100; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
+  gap: .5rem; padding: 3.5rem .5rem 1rem; background: rgba(6, 28, 34, .94);
+}
+.o-lb[hidden] { display: none; }
+.o-lb__fig { margin: 0; display: grid; justify-items: center; gap: .75rem; min-width: 0; }
+.o-lb__img { max-width: 100%; max-height: calc(100vh - 9rem); max-height: calc(100dvh - 9rem); width: auto; height: auto; border-radius: 10px; object-fit: contain; }
+.o-lb__cap { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1rem; max-width: 40rem; text-align: center; color: #fff; font-size: var(--fs-small); }
+.o-lb__count { opacity: .7; }
+.o-lb__btn {
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, .14); color: #fff; transition: background-color var(--t-fast);
+}
+.o-lb__btn:hover { background: rgba(255, 255, 255, .28); }
+.o-lb__btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.o-lb__btn .icon { width: 1.5rem; height: 1.5rem; }
+.o-lb__close { position: absolute; top: .75rem; right: .75rem; }
+.o-lb__prev .icon { transform: rotate(90deg); }
+.o-lb__next .icon { transform: rotate(-90deg); }
+@media (min-width: 48em) {
+  .o-lb { gap: 1rem; padding: 3.5rem 1.5rem 1.5rem; }
+  .o-lb__btn { width: 3.25rem; height: 3.25rem; }
+}
+body.o-lb-open { overflow: hidden; }
+
+/* ---------- Отзывы ---------- */
+.o-frame { overflow: hidden; border: 1px solid var(--c-line); border-radius: var(--r-card); background: var(--c-card); }
+.o-frame iframe { display: block; width: 100%; height: 40rem; border: 0; }
+.o-frame-actions { display: grid; justify-items: start; gap: var(--s-2); margin-top: var(--s-3); }
+@media (min-width: 64em) { .o-frame iframe { height: 48rem; } }
+
+/* ---------- Карта на странице контактов ---------- */
+.o-map { display: grid; gap: .5rem; align-content: start; }
+.o-map iframe { display: block; width: 100%; height: 22rem; border: 1px solid var(--c-line); border-radius: var(--r-photo); background: var(--c-mist); }
+.o-map__hint { font-size: var(--fs-small); color: var(--c-ink-2); }
+@media (min-width: 64em) { .o-map iframe { height: 30rem; } }
