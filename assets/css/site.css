@@ -187,6 +187,7 @@ body.is-locked { overflow: hidden; }
   border-radius: var(--r-hero); overflow: hidden; background: var(--c-sea-soft);
 }
 .hero__img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 90%; }
+.hero__video { position: absolute; inset: 0; background: transparent; }
 .hero__scrim {
   position: absolute; inset: 0;
   background:
@@ -499,3 +500,11 @@ body.is-locked .action-bar { transform: translateY(110%); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Шапка внутренней страницы и активный пункт меню (общее, добавлено со сборкой) ---------- */
+.page-head { padding-block: var(--s-6) var(--s-4); background: var(--c-mist); }
+.page-head__title { font-weight: 600; font-size: var(--fs-h1); line-height: var(--lh-h1); letter-spacing: -.015em; }
+.page-head__lead { margin-top: var(--s-2); max-width: 40rem; font-size: var(--fs-lead); line-height: 1.5; }
+.nav__link.is-active { color: var(--c-sea); }
+.nav__link.is-active::after { transform: scaleX(1); }
+.mobile-menu__list a.is-active { color: var(--c-sea); }

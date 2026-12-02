@@ -119,3 +119,30 @@
     items.forEach(function (el) { io.observe(el); });
   }
 })();
+
+/* Видео первого экрана и якоря. Отдельный блок, чтобы не зависеть от остального скрипта. */
+(function () {
+  "use strict";
+
+  /* Если на странице стоит <base href="/"> (так выкатывается прототип), якоря «#book» вели бы на главную. */
+  if (document.querySelector("base")) {
+    var here = location.pathname + location.search;
+    [].forEach.call(document.querySelectorAll('a[href^="#"]'), function (a) {
+      var h = a.getAttribute("href");
+      if (h.length > 1) a.setAttribute("href", here + h);
+    });
+  }
+
+  /* Видео берёт источник только если не просили «уменьшить движение» и нет экономии трафика; иначе остаётся постер. */
+  var v = document.querySelector("[data-hero-video]");
+  if (!v) return;
+  var c = navigator.connection || {};
+  var slow = c.saveData || /(^|-)2g$/.test(c.effectiveType || "");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || slow) return;
+  var small = window.matchMedia("(max-width: 700px)").matches;
+  v.src = (small && v.getAttribute("data-src-sm")) || v.getAttribute("data-src");
+  v.muted = true;
+  v.preload = "auto";
+  var p = v.play();
+  if (p && p.catch) p.catch(function () { /* автозапуск запрещён: остаётся постер */ });
+})();

@@ -57,11 +57,11 @@
 
     <nav class="nav" aria-label="Основное меню">
       <ul class="nav__list">
-        <li><a class="nav__link" href="#rooms">Номерной фонд</a></li>
-        <li><a class="nav__link" href="#relax">Развлечения и отдых</a></li>
-        <li><a class="nav__link" href="#gallery">Галерея</a></li>
-        <li><a class="nav__link" href="#reviews">Отзывы</a></li>
-        <li><a class="nav__link" href="#contacts">Контакты</a></li>
+        <li><a class="nav__link" href="nomernoj-fond/">Номерной фонд</a></li>
+        <li><a class="nav__link" href="razvlecheniya-i-otdyh/">Развлечения и отдых</a></li>
+        <li><a class="nav__link" href="galereya/">Галерея</a></li>
+        <li><a class="nav__link" href="otzyvy/">Отзывы</a></li>
+        <li><a class="nav__link" href="kontakty/">Контакты</a></li>
       </ul>
     </nav>
 
@@ -93,16 +93,17 @@
         <span class="brand__name">Дельфин</span>
       </span>
     </a>
+
     <button class="icon-btn" type="button" aria-label="Закрыть меню" data-menu-close>
       <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
     </button>
   </div>
   <ul class="mobile-menu__list">
-    <li><a href="#rooms" data-menu-link>Номерной фонд</a></li>
-    <li><a href="#relax" data-menu-link>Развлечения и отдых</a></li>
-    <li><a href="#gallery" data-menu-link>Галерея</a></li>
-    <li><a href="#reviews" data-menu-link>Отзывы</a></li>
-    <li><a href="#contacts" data-menu-link>Контакты</a></li>
+    <li><a href="nomernoj-fond/" data-menu-link>Номерной фонд</a></li>
+    <li><a href="razvlecheniya-i-otdyh/" data-menu-link>Развлечения и отдых</a></li>
+    <li><a href="galereya/" data-menu-link>Галерея</a></li>
+    <li><a href="otzyvy/" data-menu-link>Отзывы</a></li>
+    <li><a href="kontakty/" data-menu-link>Контакты</a></li>
   </ul>
   <div class="mobile-menu__foot">
     <a class="btn btn--primary btn--block" href="#book" data-menu-link>Найти номер</a>
@@ -116,12 +117,14 @@
 </div>
 
 <main id="main">
-
 <!-- ======================== ПЕРВЫЙ ЭКРАН ======================== -->
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero__frame">
-    <img class="hero__img" src="assets/img/hero-sea.jpg" width="2000" height="1333" fetchpriority="high"
+    <img class="hero__img" src="assets/img/hero-poster.jpg" width="1920" height="1080" fetchpriority="high"
          alt="Песчаный пляж с деревянными навесами и Каспийское море, на берегу и в воде отдыхающие">
+    <!-- Видео подключает site.js: без загрузки при «уменьшении движения» и экономии трафика, тогда остаётся постер. -->
+    <video class="hero__img hero__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
+           poster="assets/img/hero-poster.jpg" data-hero-video data-src="assets/video/hero-720.mp4" data-src-sm="assets/video/hero-480.mp4"></video>
     <div class="hero__scrim" aria-hidden="true"></div>
     <div class="hero__copy container">
       <h1 class="hero__title" id="hero-title">Ваше лето у Каспия</h1>
@@ -129,7 +132,7 @@
     </div>
   </div>
 
-  <!-- Макет формы дат. В готовом сайте на её место встаёт форма поиска TravelLine (#tl-search-form). -->
+    <!-- Макет формы дат. В готовом сайте на её место встаёт форма поиска TravelLine (#tl-search-form). -->
   <form class="booking" id="book" action="booking/" method="get" aria-label="Поиск номера" data-booking>
     <div class="booking__cell">
       <label class="booking__label" for="b-in">Заезд</label>
@@ -162,6 +165,7 @@
     </div>
     <button class="btn btn--primary booking__submit" type="submit">Найти номер</button>
   </form>
+
 </section>
 
 <!-- ======================== КОРОТКИЕ ФАКТЫ ======================== -->
@@ -352,6 +356,31 @@
   </div>
 </section>
 
+<!-- ============================ БАССЕЙН ============================ -->
+<section class="section section--mist section--wave" id="pool" aria-labelledby="pool-title">
+  <div class="container">
+    <div class="split" data-reveal>
+      <div class="split__media">
+        <img class="split__photo" src="assets/img/pool-aerial.jpg" width="1600" height="900" loading="lazy"
+             alt="Открытый бассейн сверху: голубая вода, по бортам лежаки и белые навесы">
+        <img class="split__inset" src="assets/img/pool-side.jpg" width="800" height="450" loading="lazy"
+             alt="Бассейн сбоку: голубая вода, вдоль бортика лежаки и белые навесы">
+      </div>
+      <div class="split__text">
+        <h2 class="split__title" id="pool-title">Открытый бассейн</h2>
+        <p class="split__lead">Открытый бассейн с подогревом: вода всегда комфортной температуры. Вокруг чаши лежаки и белые навесы.</p>
+        <ul class="chips">
+          <li class="chip">Открытый бассейн</li>
+          <li class="chip">Подогрев воды</li>
+          <li class="chip">Лежаки</li>
+          <li class="chip">Навесы от солнца</li>
+        </ul>
+        <a class="link-arrow" href="relax/bilyardnaya/">Дневное посещение<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ======================= ДЕТИ И РАЗВЛЕЧЕНИЯ ======================= -->
 <section class="section section--mint section--wave" id="relax" aria-labelledby="kids-title">
   <div class="container">
@@ -463,7 +492,7 @@
         </li>
         <li class="contact-row">
           <svg class="icon contact-row__icon" aria-hidden="true"><use href="#i-phone"/></svg>
-          <div><p class="contact-row__label">Телефон</p><p class="contact-row__value"><a href="tel:+79285032088">+7 (928) 503-20-88</a></p></div>
+          <div><p class="contact-row__label">Телефоны</p><p class="contact-row__value"><a href="tel:+79285032088">+7 (928) 503-20-88</a><br><a href="tel:+79285032133">+7 (928) 503-21-33</a></p></div>
         </li>
         <li class="contact-row">
           <svg class="icon contact-row__icon" aria-hidden="true"><use href="#i-wa"/></svg>
@@ -479,7 +508,7 @@
         </li>
       </ul>
       <div class="contacts__actions">
-        <a class="btn btn--primary" href="https://yandex.ru/maps/?rtext=~43.114970,47.469486&amp;rtt=auto"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg>Построить маршрут</a>
+        <a class="btn btn--primary" href="https://yandex.ru/maps/?rtext=~43.114970,47.469486&rtt=auto"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg>Построить маршрут</a>
         <a class="btn btn--outline" href="https://api.whatsapp.com/send?phone=79285032088"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Написать в WhatsApp</a>
       </div>
       </div>
@@ -512,12 +541,13 @@
   <div class="container site-footer__grid">
     <div class="site-footer__brand">
       <a class="brand" href="./" aria-label="Семейная база отдыха «Дельфин», на главную">
-        <img class="brand__mark" src="assets/img/logo.png" alt="" width="56" height="56">
-        <span class="brand__text">
-          <span class="brand__tag">Семейная база отдыха</span>
-          <span class="brand__name">Дельфин</span>
-        </span>
-      </a>
+      <img class="brand__mark" src="assets/img/logo.png" alt="" width="56" height="56">
+      <span class="brand__text">
+        <span class="brand__tag">Семейная база отдыха</span>
+        <span class="brand__name">Дельфин</span>
+      </span>
+    </a>
+
       <p class="site-footer__about">Семейная база отдыха «Дельфин» на берегу Каспийского моря в Махачкале.</p>
     </div>
     <nav class="site-footer__col" aria-label="Разделы сайта">
@@ -534,6 +564,7 @@
       <h2 class="site-footer__h">Связь</h2>
       <ul>
         <li><a href="tel:+79285032088">+7 (928) 503-20-88</a></li>
+        <li><a href="tel:+79285032133">+7 (928) 503-21-33</a></li>
         <li><a href="https://api.whatsapp.com/send?phone=79285032088">WhatsApp</a></li>
         <li><a href="mailto:kaspiy-delfin@yandex.ru">kaspiy-delfin@yandex.ru</a></li>
         <li><a href="https://instagram.com/kaspiy_delfin">Instagram</a></li>
@@ -542,7 +573,6 @@
     <div class="site-footer__col">
       <h2 class="site-footer__h">Адрес</h2>
       <p>г. Махачкала, Шоссе Махачкала-Сулак, 11&nbsp;километр,&nbsp;1</p>
-      
     </div>
   </div>
   <div class="container site-footer__bottom">
