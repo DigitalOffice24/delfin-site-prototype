@@ -2,11 +2,15 @@
 (function () {
   "use strict";
 
-  /* ---- Форма дат на странице бронирования: макет, ни на что не отправляется ---- */
+  /* ---- Форма дат на странице бронирования: кнопка ведёт к блоку с телефонами ---- */
   var form = document.querySelector("[data-booking]");
-  var note = document.querySelector("[data-book-note]");
-  if (form && note) {
-    form.addEventListener("submit", function (e) { e.preventDefault(); note.hidden = false; });
+  var phones = document.getElementById("o-phones");
+  if (form && phones) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      phones.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (history.replaceState) history.replaceState(null, "", "#o-phones");
+    });
   }
 
   /* ---- Просмотр фото ---- */

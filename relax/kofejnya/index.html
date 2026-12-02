@@ -127,14 +127,19 @@
   </div>
 </section>
 
-<section class="section relax-body" aria-label="Кофейня">
-  <div class="container relax-layout">
-    <div class="relax-main">
+<section class="relax-herosec" aria-label="Фото">
+<div class="container relax-herowrap">
       
-      <figure class="relax-hero" data-reveal>
+      <figure class="relax-hero " data-reveal>
         <img class="relax-hero__img" src="../../assets/img/relax-coffee-entrance.jpg" width="1600" height="1067" fetchpriority="high" alt="Вход в кофейню с вывеской «Кофейня», тротуарная плитка">
       </figure>
       
+</div>
+</section>
+
+<section class="section relax-body" aria-label="Кофейня">
+  <div class="container relax-layout">
+    <div class="relax-main">
       <div class="relax-text">
         <p>Добро пожаловать в уютную кофейню Семейной базы отдыха «Дельфин». Здесь можно насладиться ароматным кофе и провести время в приятной атмосфере.</p><p>Мы гордимся свежеобжаренным кофе высокого качества. Бариста с умением и любовью готовят разные сорта кофе, чтобы каждый нашёл свой напиток. В меню широкий выбор: эспрессо, капучино, латте и многое другое.</p><p>В кофейне есть свежая выпечка и десерты: ароматные круассаны, торты, пирожные и другие сладости.</p><p>Кофейня — удобное место для встреч с друзьями, беседы или уединения с чашкой кофе и хорошей книгой. Мы создали уютную атмосферу с комфортными местами, где можно расслабиться.</p>
       </div>
@@ -149,16 +154,20 @@
     </div>
 
     <aside class="relax-book" aria-labelledby="relax-book-title">
-      <h2 class="relax-book__title" id="relax-book-title">Узнать и забронировать</h2>
-      <p class="relax-book__text">Позвоните или напишите в WhatsApp: расскажем про «Кофейня» и подскажем по датам.</p>
-      <ul class="relax-book__phones">
-        <li><a class="relax-book__phone" href="tel:+79285032088"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>+7 (928) 503-20-88</a></li><li><a class="relax-book__phone" href="tel:+79285032133"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>+7 (928) 503-21-33</a></li>
-      </ul>
-      <div class="relax-book__actions">
-        <a class="btn btn--primary btn--block" href="https://api.whatsapp.com/send?phone=79285032088"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Написать в WhatsApp</a>
-        <a class="btn btn--outline btn--block" href="../../booking/"><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg>Забронировать номер</a>
+      <div class="relax-book__info">
+        <h2 class="relax-book__title" id="relax-book-title">Узнать и забронировать</h2>
+        <p class="relax-book__text">Позвоните или напишите в WhatsApp: расскажем про «Кофейня» и подскажем по датам.</p>
+        <p class="relax-book__addr">Махачкала, Шоссе Махачкала-Сулак, 11&nbsp;километр,&nbsp;1</p>
       </div>
-      <p class="relax-book__addr">Махачкала, Шоссе Махачкала-Сулак, 11&nbsp;километр,&nbsp;1</p>
+      <div class="relax-book__contact">
+        <ul class="relax-book__phones">
+          <li><a class="relax-book__phone" href="tel:+79285032088"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>+7 (928) 503-20-88</a></li><li><a class="relax-book__phone" href="tel:+79285032133"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>+7 (928) 503-21-33</a></li>
+        </ul>
+        <div class="relax-book__actions">
+          <a class="btn btn--primary btn--block" href="https://api.whatsapp.com/send?phone=79285032088"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Написать в WhatsApp</a>
+          <a class="btn btn--outline btn--block" href="../../booking/"><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg>Забронировать номер</a>
+        </div>
+      </div>
     </aside>
   </div>
 </section>
@@ -185,8 +194,8 @@
       
       <li class="tile relax-tile" data-reveal>
         <img class="tile__img" src="../../assets/img/relax-canteen-hall.jpg" width="800" height="600" loading="lazy" alt="Зал столовой">
-        
         <div class="tile__body">
+          
           <h3 class="tile__title"><a class="relax-tile__link" href="../../relax/stolovaya/">Столовая</a></h3>
           <p class="tile__text">Блюда дагестанской и других кухонь, большой зал.</p>
         </div>
@@ -194,16 +203,17 @@
       
       <li class="tile relax-tile" data-reveal>
         <img class="tile__img" src="../../assets/img/relax-shashlychnaya.jpg" width="800" height="600" loading="lazy" alt="Здание шашлычной">
-        
         <div class="tile__body">
+          
           <h3 class="tile__title"><a class="relax-tile__link" href="../../relax/shashlychnaya/">Шашлычная</a></h3>
           <p class="tile__text">Шашлык на открытом огне, столики и беседки.</p>
         </div>
       </li>
       
       <li class="tile relax-tile" data-reveal>
-        <div class="tile__img relax-ph" aria-hidden="true"><svg class="icon"><use href="#i-star"/></svg></div>
+        
         <div class="tile__body">
+          <svg class="icon relax-tile__icon" aria-hidden="true"><use href="#i-star"/></svg>
           <h3 class="tile__title"><a class="relax-tile__link" href="../../relax/zhivaya-muzyka/">Живая музыка</a></h3>
           <p class="tile__text">Музыканты разных стилей и тематические вечера.</p>
         </div>
@@ -211,8 +221,8 @@
       
       <li class="tile relax-tile" data-reveal>
         <img class="tile__img" src="../../assets/img/pool-aerial.jpg" width="800" height="600" loading="lazy" alt="Открытый бассейн сверху">
-        
         <div class="tile__body">
+          
           <h3 class="tile__title"><a class="relax-tile__link" href="../../relax/bassejn/">Бассейн</a></h3>
           <p class="tile__text">Открытый бассейн с подогревом, лежаки и навесы.</p>
         </div>

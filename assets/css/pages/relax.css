@@ -16,7 +16,8 @@
 /* ---------- Страница услуги ---------- */
 .relax-layout { display: grid; gap: var(--s-6); align-items: start; }
 .relax-main { min-width: 0; }
-.relax-hero { margin: 0 0 var(--s-4); }
+.relax-herosec { padding-top: var(--s-4); }
+.relax-hero { margin: 0; }
 .relax-hero__img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-photo); background: var(--c-sea-soft); }
 .relax-text p { max-width: 42rem; color: var(--c-ink); line-height: var(--lh-text); }
 .relax-text p + p { margin-top: var(--s-2); }
@@ -78,8 +79,6 @@
   .relax-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
 }
 @media (min-width: 64em) {
-  .relax-layout { grid-template-columns: minmax(0, 1fr) 22rem; gap: var(--s-8); }
-  .relax-book { position: sticky; top: calc(var(--header-h) + var(--s-3)); }
   .relax-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .relax-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .relax-photos:has(.relax-photos__item:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -89,4 +88,44 @@
 }
 @media (min-width: 75em) {
   .relax-more .relax-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Фото услуги на всю ширину контейнера, текст и карточка связи ниже */
+.relax-body { padding-top: var(--s-4); }
+.relax-hero--small { max-width: 44rem; }
+.relax-text p { max-width: 46rem; }
+@media (min-width: 64em) {
+  .relax-hero__img { aspect-ratio: 21 / 9; }
+  .relax-hero--small .relax-hero__img { aspect-ratio: 16 / 9; }
+  .relax-herosec + .relax-body, .relax-body { padding-top: var(--s-6); }
+  .relax-layout { align-items: start; }
+  .relax-text p { font-size: 1.125rem; }
+}
+
+/* Карточка без фото: компактная, текстовая */
+.relax-cards { align-items: start; }
+.relax-tile:not(:has(.tile__img)) { background: var(--c-card); border: 1px solid var(--c-line); box-shadow: none; }
+.relax-tile:not(:has(.tile__img)) .tile__body { display: grid; grid-template-columns: auto 1fr; column-gap: var(--s-2); align-items: start; padding: var(--s-3); }
+.relax-tile__icon { grid-row: span 3; width: 2.75rem; height: 2.75rem; padding: .625rem; border-radius: var(--r-pill); background: var(--c-mist); color: var(--c-sea); }
+.relax-tile:not(:has(.tile__img)) .tile__text { margin-top: .25rem; }
+
+/* Десктоп: текст и список в две колонки, карточка связи горизонтальной полосой */
+@media (min-width: 64em) {
+  .relax-layout { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+  .relax-main { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: var(--s-8); align-items: start; }
+  .relax-main .relax-text { grid-column: 1; grid-row: 1 / span 2; }
+  .relax-main .relax-points-wrap { grid-column: 2; grid-row: 1; margin-top: 0; }
+  .relax-main .relax-note { grid-column: 2; grid-row: 2; margin-top: var(--s-3); }
+  .relax-book { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--s-8); align-items: center; padding: var(--s-4) var(--s-6); }
+  .relax-book__addr { border-top: 0; padding-top: 0; }
+  .relax-book__phones { margin-top: 0; }
+}
+/* Длинный список (дневное посещение): колонка текста сверху, список в две колонки под ним */
+@media (min-width: 64em) {
+  .relax-main:has(.relax-points--list) { grid-template-columns: minmax(0, 1fr); }
+  .relax-main:has(.relax-points--list) .relax-text, .relax-main:has(.relax-points--list) .relax-points-wrap, .relax-main:has(.relax-points--list) .relax-note { grid-column: 1; grid-row: auto; }
+  .relax-main:has(.relax-points--list) .relax-points-wrap { margin-top: var(--s-4); }
+  .relax-main:has(.relax-points--list) .relax-points--list { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-8); }
+  .relax-main:has(.relax-points--list) .relax-point:nth-last-child(2) { border-bottom: 1px solid var(--c-sea-soft); }
+  .relax-main:has(.relax-points--list) .relax-note { max-width: none; }
 }

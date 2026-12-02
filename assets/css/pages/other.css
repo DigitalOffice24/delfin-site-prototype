@@ -24,7 +24,7 @@
 
 /* ---------- Ролик ---------- */
 .o-video { padding-bottom: var(--s-4); }
-.o-video__frame { max-width: 60rem; margin: 0; overflow: hidden; border-radius: var(--r-photo); background: var(--c-ink); }
+.o-video__frame { max-width: none; margin: 0; overflow: hidden; border-radius: var(--r-photo); background: var(--c-ink); }
 .o-video__player { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--c-ink); }
 
 /* ---------- Галерея ---------- */
@@ -73,13 +73,23 @@
 body.o-lb-open { overflow: hidden; }
 
 /* ---------- Отзывы ---------- */
-.o-frame { overflow: hidden; border: 1px solid var(--c-line); border-radius: var(--r-card); background: var(--c-card); }
-.o-frame iframe { display: block; width: 100%; height: 40rem; border: 0; }
-.o-frame-actions { display: grid; justify-items: start; gap: var(--s-2); margin-top: var(--s-3); }
-@media (min-width: 64em) { .o-frame iframe { height: 48rem; } }
+.o-frame { max-width: 47.5rem; margin-inline: auto; overflow: hidden; border: 1px solid var(--c-line); border-radius: var(--r-card); background: var(--c-card); }
+.o-frame iframe { display: block; width: 100%; height: 58rem; border: 0; }
+.o-frame-actions { display: grid; justify-items: start; max-width: 47.5rem; margin-inline: auto; gap: var(--s-2); margin-top: var(--s-3); }
+@media (min-width: 64em) { .o-frame iframe { height: 74rem; } }
 
 /* ---------- Карта на странице контактов ---------- */
 .o-map { display: grid; gap: .5rem; align-content: start; }
 .o-map iframe { display: block; width: 100%; height: 22rem; border: 1px solid var(--c-line); border-radius: var(--r-photo); background: var(--c-mist); }
 .o-map__hint { font-size: var(--fs-small); color: var(--c-ink-2); }
 @media (min-width: 64em) { .o-map iframe { height: 30rem; } }
+
+/* ---------- Просмотр фото на телефоне: фото на всю ширину, кнопки под ним ---------- */
+@media (max-width: 47.99em) {
+  .o-lb { grid-template-columns: minmax(0, 1fr); align-content: center; padding: 3.75rem .5rem 5.75rem; }
+  .o-lb__img { max-height: calc(100dvh - 12rem); border-radius: 8px; }
+  .o-lb__cap { padding-inline: 3.5rem; min-height: 2.75rem; align-content: center; }
+  .o-lb__nav { position: absolute; bottom: 1rem; }
+  .o-lb__prev { left: .75rem; }
+  .o-lb__next { right: .75rem; }
+}
